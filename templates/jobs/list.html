@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}All Applications{% endblock %}{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h1>All Applications</h1><a class="btn btn-primary" href="{% url 'job-create' %}">Add Application</a></div>
+<div class="table-responsive"><table class="table table-striped table-hover bg-white shadow-sm">
+<thead class="table-dark"><tr><th>Company</th><th>Position</th><th>Location</th><th>Status</th><th>Application Date</th><th>Deadline</th><th>Actions</th></tr></thead>
+<tbody>{% for a in applications %}<tr><td>{{ a.company_name }}</td><td>{{ a.position }}</td><td>{{ a.job_location|default:'-' }}</td><td><span class="badge {% if a.status == 'Accepted' %}text-bg-dark{% elif a.status == 'Offer' %}text-bg-success{% elif a.status == 'Interview' %}text-bg-warning{% elif a.status == 'Rejected' %}text-bg-danger{% else %}text-bg-info{% endif %}">{{ a.status }}</span></td>
+<td>{{ a.application_date }}</td><td>{{ a.deadline|default:'-' }}</td>
+<td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="{{ a.get_absolute_url }}">View</a>
+<a class="btn btn-sm btn-outline-secondary" href="{% url 'job-update' a.pk %}">Edit</a>
+<a class="btn btn-sm btn-outline-danger" href="{% url 'job-delete' a.pk %}">Delete</a></td></tr>
+{% empty %}<tr><td colspan="7" class="text-center">No applications yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
