@@ -1,32 +1,46 @@
-# Job Application Tracker (Module 17)
+<div align="center">
 
-Django project practicing Forms, CRUD, Template Inheritance and Custom Middleware.
+# 🧭 Job Tracker Django
+
+**Django forms, CRUD, template inheritance, and custom middleware in practice.**
+
+[![Django](https://img.shields.io/badge/Django-5-092E20?logo=django&logoColor=white)](https://www.djangoproject.com/) [![License](https://img.shields.io/badge/License-GPL%203.0-blue)](LICENSE)
+
+</div>
+
+## Overview
+
+A focused Django project for tracking job applications while practicing forms, model validation, template inheritance, messages, and request logging middleware.
 
 ## Features
-- Home dashboard: total applications + counts by status (Applied, Interview, Offer, Accepted, Rejected)
-- `JobApplication` model: company, position, location, optional salary (Decimal), status choices, application date, deadline, notes, created/updated timestamps
-- Full CRUD + detail page with delete confirmation
-- ModelForm validations: company/position required, salary >= 0, deadline >= application date, notes <= 500 characters; errors shown below fields
-- Template inheritance: `base.html`, `navbar.html`, `footer.html`, `home.html`, `jobs/list|create|update|delete|detail.html`; Bootstrap 5 + success messages
-- `RequestLoggerMiddleware` logs time, method and path for every request (registered in `config/settings.py`)
-- Navbar: Home / All Applications / Add Application
-- URLs: `/`, `/jobs/`, `/jobs/add/`, `/jobs/<id>/`, `/jobs/<id>/edit/`, `/jobs/<id>/delete/`
 
-## Setup
+* Dashboard with totals and counts by status.
+* Full create, read, update, and delete flow.
+* Validation for salary, dates, and note length.
+* Bootstrap interface with success messages.
+* Request logger middleware for time, method, and path.
+* Tests for the jobs app.
+
+## Built With
+
+Python, Django, SQLite, and Bootstrap.
+
+## Run Locally
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 python manage.py migrate
-python manage.py seed_demo   # optional demo data
 python manage.py runserver
-```
-Open http://127.0.0.1:8000/
-
-## Tests
-```bash
-python manage.py test jobs
+python manage.py seed_demo
 ```
 
-## Screenshots
-See the `screenshots/` folder (home dashboard, list, detail, create form with validation, delete confirmation, mobile).
+## Notes
+
+* The seed command creates optional demo data.
+* Run tests with python manage.py test jobs.
+
+## License
+
+This project is licensed under the GNU General Public License version 3. See [LICENSE](LICENSE) for the full text.
